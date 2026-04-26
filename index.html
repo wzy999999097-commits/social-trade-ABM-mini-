@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社会小生境 ABM</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Agent-Based Model</p>
+        <h1>社会小生境模拟器</h1>
+        <p class="intro">
+          一个最小可运行的街区 ABM。居民在住房、公共空间和商铺之间移动，
+          他们会消费、积累邻里熟悉度，商铺则依据客流决定兴衰。
+        </p>
+      </div>
+      <div class="controls">
+        <button id="toggleRun" class="primary">开始</button>
+        <button id="stepOnce">单步</button>
+        <button id="resetSim">重置</button>
+        <label>
+          速度
+          <input id="speedRange" type="range" min="1" max="12" value="6">
+        </label>
+        <label>
+          居民
+          <input id="residentRange" type="range" min="12" max="60" value="28">
+        </label>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="world-panel">
+        <canvas id="world" width="720" height="480" aria-label="模拟世界"></canvas>
+        <div class="legend">
+          <span><i class="resident"></i>居民</span>
+          <span><i class="shop"></i>商铺</span>
+          <span><i class="home"></i>住房</span>
+          <span><i class="park"></i>公共空间</span>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <section class="stats-grid">
+          <article>
+            <h2>时间步</h2>
+            <strong id="stepValue">0</strong>
+          </article>
+          <article>
+            <h2>街区活力</h2>
+            <strong id="vitalityValue">0</strong>
+          </article>
+          <article>
+            <h2>平均满意度</h2>
+            <strong id="satisfactionValue">0</strong>
+          </article>
+          <article>
+            <h2>活跃店铺</h2>
+            <strong id="activeShopsValue">0</strong>
+          </article>
+        </section>
+
+        <section class="chart-panel">
+          <h2>趋势</h2>
+          <canvas id="history" width="320" height="180" aria-label="趋势图"></canvas>
+        </section>
+
+        <section class="rules-panel">
+          <h2>当前规则</h2>
+          <ul>
+            <li>居民优先前往熟悉且满意度更高的地点。</li>
+            <li>在商铺停留会消费，商铺利润随客流增长。</li>
+            <li>在公共空间共处会提升邻里熟悉度。</li>
+            <li>高熟悉度和便利消费会提升满意度。</li>
+            <li>连续低利润的商铺会关闭，繁荣的商铺会复苏。</li>
+          </ul>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
