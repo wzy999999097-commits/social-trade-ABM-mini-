@@ -47,6 +47,7 @@
 直接用浏览器打开 `index.html` 即可运行。
 
 界面支持以下操作：
+<img width="2094" height="1263" alt="image" src="https://github.com/user-attachments/assets/7afadec9-0e64-469c-8232-7355bfb00215" />
 
 - `开始 / 暂停`：启动或暂停模拟
 - `单步`：逐步推进一个时间步
